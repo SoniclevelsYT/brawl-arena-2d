@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brawl Arena 2D — Multiplayer</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <!-- Lobby Screen -->
+  <div id="lobby-screen" class="screen active">
+    <div class="lobby-card">
+      <div class="logo-header">
+        <span class="badge">2D ARENA SHOOTER</span>
+        <h1>BRAWL ARENA</h1>
+        <p class="subtitle">Combate rápido top-down • Bots o Multiplayer WebRTC</p>
+      </div>
+
+      <div class="form-group">
+        <label for="player-name">Tu Nombre</label>
+        <input type="text" id="player-name" maxlength="14" placeholder="Ej. LeoPro99" value="Jugador" />
+      </div>
+
+      <div class="form-group">
+        <label>Elige tu Personaje</label>
+        <div class="class-selector" id="class-selector">
+          <button type="button" class="class-card selected" data-class="tirador">
+            <div class="class-icon" style="background: #3b82f6;">🎯</div>
+            <div class="class-info">
+              <strong>Tirador</strong>
+              <span>Alcance largo • Bala rápida</span>
+              <small>HP: 100 | Vel: Media</small>
+            </div>
+          </button>
+
+          <button type="button" class="class-card" data-class="tanque">
+            <div class="class-icon" style="background: #ef4444;">🛡️</div>
+            <div class="class-info">
+              <strong>Tanque</strong>
+              <span>Escopeta en abanico • Mucha vida</span>
+              <small>HP: 165 | Vel: Baja</small>
+            </div>
+          </button>
+
+          <button type="button" class="class-card" data-class="veloz">
+            <div class="class-icon" style="background: #10b981;">⚡</div>
+            <div class="class-info">
+              <strong>Veloz</strong>
+              <span>Recarga rápida • Muy ágil</span>
+              <small>HP: 80 | Vel: Alta</small>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="actions-grid">
+        <button id="btn-play-bots" class="btn btn-primary btn-large">
+          🤖 Jugar vs Bots (Solo)
+        </button>
+
+        <div class="divider"><span>O JUEGA ONLINE (P2P)</span></div>
+
+        <div class="multiplayer-row">
+          <button id="btn-create-room" class="btn btn-accent">
+            🌐 Crear Sala
+          </button>
+          <div class="join-box">
+            <input type="text" id="room-code-input" maxlength="6" placeholder="CÓDIGO" />
+            <button id="btn-join-room" class="btn btn-secondary">Unirse</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="lobby-status" class="status-msg hidden"></div>
+
+      <div class="controls-hint">
+        <span><b>WASD / Flechas:</b> Moverse</span>
+        <span><b>Mouse + Clic Izq:</b> Apuntar y Disparar</span>
+        <span><b>Clic Der / Espacio:</b> Súper (al 100%)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Top-Left Room Info (Multiplayer) -->
+    <div id="room-badge" class="hud-panel top-left hidden">
+      <span>Sala: <strong id="hud-room-code">----</strong></span>
+      <button id="btn-copy-code" class="btn-icon" title="Copiar código">📋</button>
+    </div>
+
+    <!-- Top-Right Scoreboard & Controls -->
+    <div class="hud-top-right">
+      <div id="scoreboard" class="hud-panel scoreboard">
+        <div class="sb-title">MARCADOR</div>
+        <div id="scoreboard-list"></div>
+      </div>
+      <div class="hud-buttons">
+        <button id="btn-mute" class="btn-hud" title="Silenciar / Activar sonido">🔊</button>
+        <button id="btn-exit" class="btn-hud btn-danger" title="Salir al lobby">Salir</button>
+      </div>
+    </div>
+
+    <!-- Bottom-Center Minimalist HUD -->
+    <div class="hud-bottom">
+      <div class="hud-bar-group">
+        <div class="hud-label">VIDA <span id="hud-hp-text">100/100</span></div>
+        <div class="progress-track hp-track">
+          <div id="hud-hp-fill" class="progress-fill hp-fill"></div>
+        </div>
+      </div>
+
+      <div class="hud-ammo-group" id="hud-ammo-slots">
+        <div class="ammo-slot"><div class="ammo-fill"></div></div>
+        <div class="ammo-slot"><div class="ammo-fill"></div></div>
+        <div class="ammo-slot"><div class="ammo-fill"></div></div>
+      </div>
+
+      <div class="hud-bar-group">
+        <div class="hud-label">SÚPER <span id="hud-super-text">0%</span></div>
+        <div class="progress-track super-track">
+          <div id="hud-super-fill" class="progress-fill super-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Respawn Overlay -->
+    <div id="respawn-overlay" class="respawn-overlay hidden">
+      <div class="respawn-box">
+        <h2>¡ELIMINADO!</h2>
+        <p>Reapareciendo en <span id="respawn-timer">3</span>s...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
